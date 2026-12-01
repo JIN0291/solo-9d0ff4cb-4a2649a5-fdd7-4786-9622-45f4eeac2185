@@ -18,6 +18,7 @@ if ROOT not in sys.path:
 
 from app.config import settings  # noqa: E402
 from app.database import init_db  # noqa: E402
+from app.legacy import monitor  # noqa: E402
 
 LEGACY_ROWS = [
     ("WB0001", "BOX-A1,BOX-A2,BOX-A3", 1),
@@ -58,6 +59,8 @@ def client(tmp_path):
     # settings 是 frozen dataclass，用底层方式改指向临时库
     object.__setattr__(settings, "legacy_db_path", legacy_path)
     object.__setattr__(settings, "boxes_db_path", boxes_path)
+    # 每个用例都从"旧库在线"开始，避免失联状态在用例间串扰
+    monitor.reset()
 
     init_db()
 

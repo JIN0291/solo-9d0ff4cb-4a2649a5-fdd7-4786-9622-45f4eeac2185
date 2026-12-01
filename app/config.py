@@ -21,6 +21,10 @@ class Settings:
     backfill_batch_size: int = int(os.environ.get("BACKFILL_BATCH_SIZE", "3"))
     # 两批之间的停顿秒，给在线改箱让出写窗口，也便于演示交错
     backfill_interval_seconds: float = float(os.environ.get("BACKFILL_INTERVAL", "0.2"))
+    # 旧库失联时，后台回填线程隔多久探测一次恢复（秒）
+    backfill_retry_interval_seconds: float = float(
+        os.environ.get("BACKFILL_RETRY_INTERVAL", "2.0")
+    )
 
 
 settings = Settings()

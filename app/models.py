@@ -65,8 +65,10 @@ class BackfillBatchResult(BaseModel):
     failed: int
     done_total: int
     pending_total: int
+    processing_total: int = 0
     processed_codes: list[str]
     finished: bool
+    legacy_available: bool = True
 
 
 class BackfillStatus(BaseModel):
@@ -75,8 +77,21 @@ class BackfillStatus(BaseModel):
     done: int
     failed: int
     total_known: int
-    legacy_total: int
+    legacy_total: int = Field(description="旧库运单总数；旧库失联无法统计时为 -1")
+    legacy_available: bool = Field(description="旧库当前是否可读（自动探测与强制开关的综合状态）")
+    legacy_force_offline: bool = Field(description="是否被管理员强制标记为失联")
+    legacy_last_error: str | None = Field(description="旧库最近一次故障/下线原因")
     background_running: bool
+
+
+class LegacyHealth(BaseModel):
+    """旧库可用性快照（回填管理端）。"""
+
+    legacy_available: bool
+    auto_available: bool
+    force_offline: bool
+    last_error: str | None
+    updated_at: str
 
 
 class LegacyWaybillPayload(BaseModel):

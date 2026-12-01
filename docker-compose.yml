@@ -10,6 +10,8 @@ services:
       # 后台自动回填每批大小与批间停顿（秒）
       BACKFILL_BATCH_SIZE: "3"
       BACKFILL_INTERVAL: "0.2"
+      # 旧库失联时后台回填线程的恢复探测间隔（秒）
+      BACKFILL_RETRY_INTERVAL: "2.0"
       # 设为 true 时容器启动即开始后台自动回填；默认 false，在 /docs 手动分批演示
       AUTO_START_BACKFILL: "false"
     volumes:
